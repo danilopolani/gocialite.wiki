@@ -49,13 +49,19 @@ func redirectHandler(c *gin.Context) {
 	}
 
 	providerData := providerSecrets[provider]
-	authURL := gocial.Driver(provider).
+	authURL, err := gocial.Driver(provider).
 		Scopes([]string{"public_repo"}).
 		Redirect(
 			providerData["clientID"],
 			providerData["clientSecret"],
 			providerData["redirectURL"],
 		)
+
+	// Check for errors (usually driver not valid)
+	if err != nil {
+		c.Writer.Write([]byte("Error: " + err.Error()))
+		return
+	}
 
 	// Redirect with authURL
 	c.Redirect(http.StatusFound, authURL)
