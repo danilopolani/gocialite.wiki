@@ -48,9 +48,15 @@ func redirectHandler(c *gin.Context) {
 		},
 	}
 
+	providerScopes := map[string][]string{
+		"github":   []string{"public_repo"},
+		"linkedin": []string{},
+	}
+
 	providerData := providerSecrets[provider]
+	actualScopes := providerScopes[provider]
 	authURL, err := gocial.Driver(provider).
-		Scopes([]string{"public_repo"}).
+		Scopes(actualScopes).
 		Redirect(
 			providerData["clientID"],
 			providerData["clientSecret"],
