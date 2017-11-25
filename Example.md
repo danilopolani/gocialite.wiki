@@ -46,11 +46,17 @@ func redirectHandler(c *gin.Context) {
 			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 			"redirectURL":  "http://localhost:9090/auth/linkedin/callback",
 		},
+		"facebook": {
+			"clientID":     "xxxxxxxxxxxxxx",
+			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"redirectURL":  "http://localhost:9090/auth/facebook/callback",
+		},
 	}
 
 	providerScopes := map[string][]string{
 		"github":   []string{"public_repo"},
 		"linkedin": []string{},
+		"facebook": []string{"email"},
 	}
 
 	providerData := providerSecrets[provider]
@@ -75,8 +81,6 @@ func redirectHandler(c *gin.Context) {
 
 // Handle callback of provider
 func callbackHandler(c *gin.Context) {
-	// Retrieve provider from route
-	provider := c.Param("provider")
 	// Retrieve query params for state and code
 	state := c.Query("state")
 	code := c.Query("code")
@@ -92,6 +96,6 @@ func callbackHandler(c *gin.Context) {
 	fmt.Printf("%#v", gocial.User)
 
 	// If no errors, show provider name
-	c.Writer.Write([]byte(provider))
+	c.Writer.Write([]byte("Hi, " + gocial.User.FullName))
 }
 ```
