@@ -51,12 +51,18 @@ func redirectHandler(c *gin.Context) {
 			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 			"redirectURL":  "http://localhost:9090/auth/facebook/callback",
 		},
+		"google": {
+			"clientID":     "xxxxxxxxxxxxxx",
+			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"redirectURL":  "http://localhost:9090/auth/google/callback",
+		},
 	}
 
 	providerScopes := map[string][]string{
 		"github":   []string{"public_repo"},
 		"linkedin": []string{},
-		"facebook": []string{"email"},
+		"facebook": []string{},
+		"google": []string{},
 	}
 
 	providerData := providerSecrets[provider]
