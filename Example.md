@@ -25,7 +25,13 @@ func main() {
 
 // Show homepage with login URL
 func indexHandler(c *gin.Context) {
-	c.Writer.Write([]byte("<html><head><title>Gocialite example</title></head><body><a href='/auth/github'><button>Login with GitHub</button></a></body></html>"))
+	c.Writer.Write([]byte("<html><head><title>Gocialite example</title></head><body>" +
+		"<a href='/auth/github'><button>Login with GitHub</button></a><br>" +
+		"<a href='/auth/linkedin'><button>Login with LinkedIn</button></a><br>" +
+		"<a href='/auth/facebook'><button>Login with Facebook</button></a><br>" +
+		"<a href='/auth/google'><button>Login with Google</button></a><br>" +
+		"<a href='/auth/bitbucket'><button>Login with Bitbucket</button></a><br>" +
+		"</body></html>"))
 }
 
 // Redirect to correct oAuth URL
@@ -56,6 +62,11 @@ func redirectHandler(c *gin.Context) {
 			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 			"redirectURL":  "http://localhost:9090/auth/google/callback",
 		},
+		"bitbucket": {
+			"clientID":     "xxxxxxxxxxxxxx",
+			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"redirectURL":  "http://localhost:9090/auth/bitbucket/callback",
+		},
 	}
 
 	providerScopes := map[string][]string{
@@ -63,6 +74,7 @@ func redirectHandler(c *gin.Context) {
 		"linkedin": []string{},
 		"facebook": []string{},
 		"google": []string{},
+		"bitbucket": []string{},
 	}
 
 	providerData := providerSecrets[provider]
