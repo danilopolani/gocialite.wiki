@@ -31,6 +31,7 @@ func indexHandler(c *gin.Context) {
 		"<a href='/auth/facebook'><button>Login with Facebook</button></a><br>" +
 		"<a href='/auth/google'><button>Login with Google</button></a><br>" +
 		"<a href='/auth/bitbucket'><button>Login with Bitbucket</button></a><br>" +
+		"<a href='/auth/amazon'><button>Login with Amazon</button></a><br>" +
 		"</body></html>"))
 }
 
@@ -67,6 +68,11 @@ func redirectHandler(c *gin.Context) {
 			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 			"redirectURL":  "http://localhost:9090/auth/bitbucket/callback",
 		},
+		"amazon": {
+			"clientID":     "xxxxxxxxxxxxxx",
+			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"redirectURL":  "http://localhost:9090/auth/amazon/callback",
+		},
 	}
 
 	providerScopes := map[string][]string{
@@ -75,6 +81,7 @@ func redirectHandler(c *gin.Context) {
 		"facebook": []string{},
 		"google": []string{},
 		"bitbucket": []string{},
+		"amazon": []string{},
 	}
 
 	providerData := providerSecrets[provider]
