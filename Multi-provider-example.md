@@ -116,9 +116,10 @@ func callbackHandler(c *gin.Context) {
 	// Retrieve query params for state and code
 	state := c.Query("state")
 	code := c.Query("code")
+	provider := c.Param("provider")
 
 	// Handle callback and check for errors
-	err := gocial.Handle(state, code)
+	err := gocial.Driver(provider).Handle(state, code)
 	if err != nil {
 		c.Writer.Write([]byte("Error: " + err.Error()))
 		return
