@@ -120,16 +120,17 @@ func callbackHandler(c *gin.Context) {
 	provider := c.Param("provider")
 
 	// Handle callback and check for errors
-	err := gocial.Handle(state, code)
+	user, token, err := gocial.Handle(state, code)
 	if err != nil {
 		c.Writer.Write([]byte("Error: " + err.Error()))
 		return
 	}
 
 	// Print in terminal user information
-	fmt.Printf("%#v", gocial.User)
+	fmt.Printf("%#v", token)
+	fmt.Printf("%#v", user)
 
 	// If no errors, show provider name
-	c.Writer.Write([]byte("Hi, " + gocial.User.FullName))
+	c.Writer.Write([]byte("Hi, " + user.FullName))
 }
 ```
