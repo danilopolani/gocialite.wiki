@@ -11,7 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-var gocial gocialite.Gocial
+var gocial = gocialite.NewDispatcher()
 
 func main() {
 	router := gin.Default()
@@ -93,7 +93,8 @@ func redirectHandler(c *gin.Context) {
 
 	providerData := providerSecrets[provider]
 	actualScopes := providerScopes[provider]
-	authURL, err := gocial.Driver(provider).
+	authURL, err := gocial.New().
+		Driver(provider).
 		Scopes(actualScopes).
 		Redirect(
 			providerData["clientID"],
