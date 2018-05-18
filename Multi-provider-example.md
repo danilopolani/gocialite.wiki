@@ -79,6 +79,11 @@ func redirectHandler(c *gin.Context) {
 			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 			"redirectURL":  "http://localhost:9090/auth/slack/callback",
 		},
+		"asana": {
+			"clientID":     "xxxxxxxxxxxxxx",
+			"clientSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"redirectURL":  "http://localhost:9090/auth/asana/callback",
+		},
 	}
 
 	providerScopes := map[string][]string{
@@ -89,6 +94,7 @@ func redirectHandler(c *gin.Context) {
 		"bitbucket": []string{},
 		"amazon": []string{},
 		"slack": []string{},
+		"asana": []string{},
 	}
 
 	providerData := providerSecrets[provider]
