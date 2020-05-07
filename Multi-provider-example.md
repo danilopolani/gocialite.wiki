@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"gopkg.in/danilopolani/gocialite.v0"
+	"gopkg.in/danilopolani/gocialite.v1"
 	"github.com/gin-gonic/gin"
 )
 
